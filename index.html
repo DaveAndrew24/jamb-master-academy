@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="A beginner-friendly JAMB preparation tutor for English, Mathematics, Physics and Chemistry." />
+  <title>JAMB Master Academy</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="JAMB Master Academy home">
+        <span class="brand-mark">JM</span>
+        <span><strong>JAMB Master</strong><small>ACADEMY</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill"><i></i> Study mode</span>
+        <button class="icon-button" id="openSettings" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <section id="dashboardView" class="view active" aria-labelledby="welcomeTitle">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="eyebrow">YOUR PERSONAL STUDY COMPANION</span>
+            <h1 id="welcomeTitle">Small steps.<br><em>Big results.</em></h1>
+            <p>Learn from the foundations, understand each topic, practise, and keep moving towards your JAMB goal.</p>
+            <button class="primary-button" data-go="curriculum">Continue learning <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><span>✦</span><b>100%</b><small>YOUR GOAL</small></div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR JOURNEY</span><h2>Learning progress</h2></div>
+          <button class="text-button" data-go="progress">View details →</button>
+        </div>
+        <section class="overall-progress card">
+          <div class="progress-top"><div><strong id="overallPercent">0%</strong><span>overall completion</span></div><span id="overallCount" class="count-pill">0 / 16 lessons</span></div>
+          <div class="progress-track"><div id="overallBar" class="progress-fill" style="width:0%"></div></div>
+          <p id="progressEncouragement">Your journey starts with one lesson. You've got this.</p>
+        </section>
+
+        <div class="section-heading"><div><span class="eyebrow">FOUR SUBJECTS</span><h2>Choose a subject</h2></div></div>
+        <div id="subjectGrid" class="subject-grid"></div>
+
+        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue learning</h2></div></div>
+        <div id="continueList" class="lesson-list"></div>
+
+        <div class="notice-card">
+          <span class="notice-icon">💡</span>
+          <div><strong>Learn it. Practise it. Then mark it done.</strong><p>Progress is saved in this browser on this device. Keep using the same browser so your study record stays available.</p></div>
+        </div>
+      </section>
+
+      <section id="curriculumView" class="view" aria-labelledby="curriculumTitle">
+        <div class="page-heading"><span class="eyebrow">YOUR LEARNING LIBRARY</span><h1 id="curriculumTitle">Curriculum</h1><p>Choose a subject, then open a lesson. The roadmap shows the bigger journey from school foundations to UTME.</p></div>
+        <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="Subjects"></div>
+        <label class="search-box"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search topics and subtopics" autocomplete="off" /></label>
+        <div id="curriculumContent"></div>
+      </section>
+
+      <section id="lessonView" class="view" aria-labelledby="lessonTitle">
+        <button class="back-button" id="lessonBack">← Back to curriculum</button>
+        <div id="lessonContent"></div>
+      </section>
+
+      <section id="practiceView" class="view" aria-labelledby="practiceTitle">
+        <div class="page-heading"><span class="eyebrow">CHECK YOUR UNDERSTANDING</span><h1 id="practiceTitle">Practice zone</h1><p>Answer a short question, check the explanation and learn from every attempt.</p></div>
+        <div class="practice-summary card"><div><strong id="practiceScore">0</strong><span>correct answers</span></div><div><strong id="practiceAttempts">0</strong><span>attempts</span></div><div><strong id="practiceRate">—</strong><span>accuracy</span></div></div>
+        <div class="filter-row"><label for="practiceSubject">Subject</label><select id="practiceSubject"><option value="all">All subjects</option><option value="english">English</option><option value="maths">Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option></select></div>
+        <div id="practiceCard" class="practice-card card"></div>
+      </section>
+
+      <section id="plannerView" class="view" aria-labelledby="plannerTitle">
+        <div class="page-heading"><span class="eyebrow">MAKE TIME FOR YOUR GOAL</span><h1 id="plannerTitle">Study planner</h1><p>Create a simple weekly routine and set a daily study target you can realistically follow.</p></div>
+        <div class="goal-card card"><div><span class="eyebrow">DAILY STUDY GOAL</span><h2><span id="goalHoursLabel">5</span> hours <small>per day</small></h2></div><input id="goalHours" type="range" min="1" max="8" value="5" /><p>Choose a target that leaves time for rest, school and other responsibilities.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">SUGGESTED WEEKLY ROUTINE</span><h2>Your study rotation</h2></div></div>
+        <div id="weeklyPlan" class="weekly-plan"></div>
+        <div class="notice-card"><span class="notice-icon">🗓️</span><div><strong>Consistency beats cramming.</strong><p>Use the routine as a guide. You can adjust the days and subjects to fit your real schedule.</p></div></div>
+      </section>
+
+      <section id="progressView" class="view" aria-labelledby="progressTitle">
+        <div class="page-heading"><span class="eyebrow">EVERY LESSON COUNTS</span><h1 id="progressTitle">My progress</h1><p>Your completion record is calculated from lessons marked done.</p></div>
+        <div class="overall-progress card"><div class="progress-top"><div><strong id="progressBigPercent">0%</strong><span>total completion</span></div><span id="progressBigCount" class="count-pill">0 / 16</span></div><div class="progress-track"><div id="progressBigBar" class="progress-fill" style="width:0%"></div></div></div>
+        <div id="subjectProgress" class="progress-subject-list"></div>
+        <div class="card data-card"><h3>Your study data</h3><p id="dataInfo">Your completed lessons and practice results are stored on this device.</p><button class="outline-button" id="exportData">Export my progress</button><button class="danger-text-button" id="resetData">Reset all progress</button></div>
+      </section>
+
+      <section id="settingsView" class="view" aria-labelledby="settingsTitle">
+        <div class="page-heading"><span class="eyebrow">PREFERENCES</span><h1 id="settingsTitle">Settings</h1><p>Manage your study information and learning preferences.</p></div>
+        <div class="card settings-card"><h3>Study profile</h3><label class="field-label" for="studentName">What should we call you?</label><input id="studentName" type="text" maxlength="30" placeholder="Your first name" /><button class="primary-button" id="saveProfile">Save name</button></div>
+        <div class="card settings-card"><h3>About this academy</h3><p>JAMB Master Academy is a beginner-friendly study companion. It provides foundational lessons, revision notes, YouTube search links and progress tracking.</p><p><strong>Important:</strong> This starter build contains 16 written lessons and a wider curriculum roadmap. It is not yet the complete JSS1–SSS3 textbook or a substitute for the current official JAMB syllabus.</p><a class="resource-link" href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener">Open official JAMB IBASS syllabus ↗</a></div>
+        <div class="card settings-card"><h3>Privacy and storage</h3><p>Your progress is stored locally in this browser using device storage. Clearing browser data, changing browsers or switching devices may remove or hide your progress. Export a backup from the Progress page.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboardView"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-view="curriculumView"><span>▤</span><small>Learn</small></button>
+      <button class="nav-item" data-view="practiceView"><span>✓</span><small>Practice</small></button>
+      <button class="nav-item" data-view="plannerView"><span>◷</span><small>Planner</small></button>
+      <button class="nav-item" data-view="progressView"><span>▥</span><small>Progress</small></button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
